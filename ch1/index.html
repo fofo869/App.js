@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>كلود وصندوق المهارات العجيب – الفصل الأول (موشن جرافيك)</title>
+<style>
+@font-face{font-family:Cairo;font-weight:700;src:url(fonts/cairo-arabic-700-normal.woff2) format("woff2")}
+@font-face{font-family:Cairo;font-weight:900;src:url(fonts/cairo-arabic-900-normal.woff2) format("woff2")}
+html,body{margin:0;background:#000}
+svg{display:block;width:1080px;height:1920px}
+text{font-family:Cairo,"DejaVu Sans",sans-serif;font-weight:900;direction:rtl;unicode-bidi:plaintext;text-anchor:middle}
+</style>
+</head>
+<body>
+<svg id="s" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#141a52"/><stop offset=".6" stop-color="#3b2a86"/><stop offset="1" stop-color="#8a45a8"/>
+  </linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#f1f5fa"/><stop offset="1" stop-color="#a9b9cc"/>
+  </linearGradient>
+  <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#58d889"/><stop offset="1" stop-color="#2f9f5c"/>
+  </linearGradient>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
+
+<rect width="1080" height="1920" fill="url(#sky)"/>
+<g id="stars"></g>
+
+<g id="moon">
+  <circle r="74" fill="#fff3c4" filter="url(#glow)"/>
+  <circle cx="-22" cy="-16" r="14" fill="#f0dc9a"/><circle cx="24" cy="18" r="18" fill="#f0dc9a"/><circle cx="14" cy="-34" r="8" fill="#f0dc9a"/>
+</g>
+
+<g id="hillG">
+  <ellipse cx="540" cy="1800" rx="900" ry="560" fill="url(#grass)"/>
+  <ellipse cx="540" cy="1812" rx="900" ry="560" fill="none" stroke="#7bf0a6" stroke-width="8" opacity=".5"/>
+</g>
+
+<g id="road"></g>
+<g id="lights"></g>
+<g id="houses"></g>
+
+<g id="bird1"><path d="M-46,0 Q-22,-34 0,0 Q22,-34 46,0" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="bird2"><path d="M-34,0 Q-16,-26 0,0 Q16,-26 34,0" fill="none" stroke="#ffd23f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="cstars"></g>
+<text id="counter" x="540" y="712" font-size="70" fill="#ffd23f">١</text>
+
+<!-- Claude -->
+<g id="claude">
+  <g id="legs">
+    <rect x="-62" y="-60" width="44" height="62" rx="20" fill="#8798ad"/>
+    <rect x="18" y="-60" width="44" height="62" rx="20" fill="#8798ad"/>
+    <ellipse cx="-40" cy="0" rx="40" ry="16" fill="#6b7c92"/><ellipse cx="40" cy="0" rx="40" ry="16" fill="#6b7c92"/>
+  </g>
+  <g id="armL" transform="translate(-92,-205)"><line x1="0" y1="0" x2="-44" y2="92" stroke="#a9b9cc" stroke-width="32" stroke-linecap="round"/><circle cx="-44" cy="92" r="24" fill="#dfe7f0"/></g>
+  <g id="armR" transform="translate(92,-205)"><line x1="0" y1="0" x2="44" y2="92" stroke="#a9b9cc" stroke-width="32" stroke-linecap="round"/><circle cx="44" cy="92" r="24" fill="#dfe7f0"/></g>
+  <rect x="-95" y="-250" width="190" height="200" rx="58" fill="url(#metal)"/>
+  <g id="heart" transform="translate(0,-130)">
+    <path d="M0,34 C-62,-10 -52,-62 -26,-62 C-10,-62 0,-48 0,-40 C0,-48 10,-62 26,-62 C52,-62 62,-10 0,34Z" fill="#ff5d8f" filter="url(#glow)"/>
+    <path d="M-30,-40 C-40,-32 -38,-22 -34,-16" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+  </g>
+  <g id="head">
+    <line x1="0" y1="-452" x2="0" y2="-500" stroke="#8798ad" stroke-width="10" stroke-linecap="round"/>
+    <circle id="ant" cx="0" cy="-508" r="16" fill="#ffd23f" filter="url(#glow)"/>
+    <rect x="-112" y="-460" width="224" height="200" rx="72" fill="url(#metal)"/>
+    <rect x="-84" y="-428" width="168" height="136" rx="52" fill="#14304f"/>
+    <g id="eyes" transform="translate(0,-360)">
+      <g id="eyeL" transform="translate(-40,0)"><circle r="27" fill="#4ab3ff" filter="url(#glow)"/><circle cx="-8" cy="-9" r="8" fill="#fff"/></g>
+      <g id="eyeR" transform="translate(40,0)"><circle r="27" fill="#4ab3ff" filter="url(#glow)"/><circle cx="-8" cy="-9" r="8" fill="#fff"/></g>
+    </g>
+    <path id="mouth" d="M-22,-318 Q0,-298 22,-318" fill="none" stroke="#4ab3ff" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</g>
+
+<g id="qmarks"></g>
+
+<!-- name pill -->
+<g id="pill"><rect x="-130" y="-52" width="260" height="104" rx="52" fill="#ffd23f"/><text y="30" font-size="76" fill="#2a1f6b">كُلود</text></g>
+
+<!-- bubble -->
+<g id="bubble">
+  <path d="M130,340 H950 a60,60 0 0 1 60,60 V460 a60,60 0 0 1 -60,60 H590 L540,580 L490,520 H130 a60,60 0 0 1 -60,-60 V400 a60,60 0 0 1 60,-60Z" transform="translate(0,0)" fill="#fff" stroke="#ffd23f" stroke-width="10"/>
+  <text id="btext" x="540" y="458" font-size="66" fill="#2a1f6b"></text>
+</g>
+
+<!-- title -->
+<g id="title">
+  <g id="tpill"><rect x="-210" y="-54" width="420" height="108" rx="54" fill="#ffd23f"/><text y="28" font-size="64" fill="#2a1f6b">الفصل الأول</text></g>
+  <text id="tmain" x="0" y="0" font-size="124" fill="#fff" stroke="#2a1f6b" stroke-width="14" paint-order="stroke" stroke-linejoin="round">مدينة الحاسوب</text>
+  <text id="tsub" x="0" y="0" font-size="56" fill="#c8cdff" style="font-weight:700">قصة للأطفال</text>
+</g>
+
+<!-- end card -->
+<rect id="dim" width="1080" height="1920" fill="#120d3a" opacity="0"/>
+<g id="endcard">
+  <g id="epill"><rect x="-210" y="-54" width="420" height="108" rx="54" fill="#ffd23f"/><text y="28" font-size="64" fill="#2a1f6b">الفصل الأول</text></g>
+  <text id="e1" font-size="116" fill="#fff">الروبوت الذي</text>
+  <text id="e2" font-size="116" fill="#ffd23f">يحب المساعدة</text>
+  <g id="bigheart"><path d="M0,34 C-62,-10 -52,-62 -26,-62 C-10,-62 0,-48 0,-40 C0,-48 10,-62 26,-62 C52,-62 62,-10 0,34Z" fill="#ff5d8f" filter="url(#glow)"/></g>
+</g>
+</svg>
+
+<script>
+const NS="http://www.w3.org/2000/svg";
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const P=(t,a,b)=>clamp((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eb=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const lerp=(a,b,x)=>a+(b-a)*x;
+const T=(x,y,s=1,r=0)=>`translate(${x},${y}) rotate(${r}) scale(${s})`;
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e}
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+window.DURATION=25;
+
+// stars
+const stars=[];
+for(let i=0;i<46;i++){
+  const g=el("g",{},$("stars"));
+  el("path",{d:"M0,-14 L4,-4 L14,0 L4,4 L0,14 L-4,4 L-14,0 L-4,-4Z",fill:"#fff"},g);
+  stars.push({g,x:rnd()*1080,y:120+rnd()*1050,s:.5+rnd()*.9,d:rnd()*2.2,f:1+rnd()*3});
+}
+// road + lights
+const roadPts=[];
+for(let i=0;i<12;i++){roadPts.push([540+Math.sin(i*.9)*(150*(1-i/12)+14),1930-i*58])}
+el("polyline",{points:roadPts.map(p=>p.join(",")).join(" "),fill:"none",stroke:"#2a8f52","stroke-width":84,"stroke-linecap":"round","stroke-linejoin":"round"},$("road"));
+const lights=roadPts.map((p,i)=>{const c=el("circle",{cx:p[0],cy:p[1],r:13,fill:"#ffe27a",filter:"url(#glow)"},$("lights"));return c});
+// houses
+const hc=["#ff5d8f","#ffd23f","#4ad8ff","#ff8a3d","#b57bff","#7be07b"];
+const hdefs=[
+  {x:170,sc:.62,b:-80},{x:300,sc:.62,b:-72},{x:790,sc:.62,b:-72},{x:910,sc:.62,b:-80},
+  {x:110,sc:1,b:0},{x:235,sc:1,b:0},{x:355,sc:1,b:0},{x:725,sc:1,b:0},{x:845,sc:1,b:0},{x:970,sc:1,b:0}
+];
+const houses=hdefs.map((h,i)=>{
+  const gy=1800-560*Math.sqrt(Math.max(0,1-Math.pow((h.x-540)/900,2)))+24+h.b;
+  const c=hc[i%hc.length];
+  const g=el("g",{},$("houses"));
+  el("polygon",{points:"-76,-100 0,-176 76,-100",fill:"#2a1f6b",opacity:.85},g);
+  el("rect",{x:-64,y:-110,width:128,height:112,rx:18,fill:c},g);
+  el("circle",{cx:0,cy:-54,r:32,fill:"#fff"},g);
+  el("circle",{cx:0,cy:-54,r:26,fill:c,opacity:.35},g);
+  el("circle",{cx:-9,cy:-62,r:5,fill:"#2a1f6b"},g);el("circle",{cx:9,cy:-62,r:5,fill:"#2a1f6b"},g);
+  el("circle",{cx:-9,cy:-46,r:5,fill:"#2a1f6b"},g);el("circle",{cx:9,cy:-46,r:5,fill:"#2a1f6b"},g);
+  return {g,x:h.x,y:gy,sc:h.sc,delay:i<4?0:.0};
+});
+// counter stars
+const cst=[];
+for(let i=0;i<10;i++){
+  const g=el("g",{},$("cstars"));
+  el("path",{d:"M0,-30 L9,-9 L32,-7 L14,8 L20,31 L0,19 L-20,31 L-14,8 L-32,-7 L-9,-9Z",fill:"#ffd23f",filter:"url(#glow)"},g);
+  cst.push({g,x:150+i*86,y:615});
+}
+// question marks
+const qm=[0,1,2].map(i=>el("text",{"font-size":110,fill:"#ffd23f"},$("qmarks")));
+qm.forEach(q=>q.textContent="؟");
+const AR=["١","٢","٣","٤","٥","٦","٧","٨","٩","١٠"];
+
+const Q=[
+  {a:12.0,b:14.4,t:"كيف تطير الطيور؟"},
+  {a:14.4,b:17.0,t:"لماذا القمر يتبعنا؟"},
+  {a:17.0,b:19.7,t:"كم نجمة في السماء؟"},
+  {a:19.9,b:22.7,t:"لكنه لا يعرف كل شيء…"}
+];
+
+function render(t){
+  // ---- stars twinkle
+  stars.forEach(s=>{
+    const p=eo(P(t,s.d*.5,s.d*.5+.6));
+    const tw=.6+.4*Math.sin(t*s.f*2+s.x);
+    s.g.setAttribute("transform",T(s.x,s.y,s.s*p*tw));
+    s.g.setAttribute("opacity",p);
+  });
+
+  // ---- title
+  const tIn=eb(P(t,.4,1.3)), tOut=P(t,3.3,4.1);
+  const tOp=(1-eo(tOut))*P(t,.4,.8);
+  $("title").setAttribute("opacity",tOp);
+  $("tpill").setAttribute("transform",T(540,500+ -eo(tOut)*80,tIn));
+  $("tmain").setAttribute("transform",T(540,740-eo(tOut)*80,eb(P(t,.9,1.8))));
+  $("tsub").setAttribute("transform",T(540,860-eo(tOut)*80,eb(P(t,1.5,2.3))));
+
+  // ---- moon
+  const mAp=eo(P(t,4.4,5.2));
+  const claudeX=cx(t);
+  const w=eo(P(t,14.2,14.8))*(1-eo(P(t,16.9,17.5)));
+  const restX=900,restY=640;
+  const mx=lerp(restX,claudeX+250,w), my=lerp(restY,610+Math.sin(t*5)*10*w,w);
+  $("moon").setAttribute("transform",T(mx,my,.9*mAp+0.2*w*mAp));
+  $("moon").setAttribute("opacity",mAp);
+
+  // ---- hill
+  const hp=eo(P(t,3.6,5.0));
+  $("hillG").setAttribute("transform",`translate(0,${(1-hp)*700})`);
+
+  // ---- road lights
+  lights.forEach((c,i)=>{
+    const p=eo(P(t,4.9+i*.12,5.4+i*.12));
+    const tw=.75+.25*Math.sin(t*4+i);
+    c.setAttribute("r",13*p*tw);
+    c.setAttribute("opacity",p);
+  });
+  $("road").setAttribute("opacity",eo(P(t,4.6,5.4)));
+
+  // ---- houses
+  houses.forEach((h,i)=>{
+    const p=eb(P(t,5.2+i*.22,5.8+i*.22));
+    h.g.setAttribute("transform",T(h.x,h.y,h.sc*p));
+    h.g.setAttribute("opacity",P(t,5.2+i*.22,5.4+i*.22));
+  });
+
+  // ---- bird
+  const b1=P(t,12.0,14.6);
+  $("bird1").setAttribute("transform",T(lerp(-120,1200,b1),700-Math.sin(b1*9)*40-b1*60,1.2,0));
+  $("bird1").firstChild.setAttribute("transform",`scale(1,${.45+.55*Math.abs(Math.sin(t*14))})`);
+  const b2=P(t,12.5,14.9);
+  $("bird2").setAttribute("transform",T(lerp(-140,1200,b2),640-Math.sin(b2*8+1)*36-b2*40,1,0));
+  $("bird2").firstChild.setAttribute("transform",`scale(1,${.45+.55*Math.abs(Math.sin(t*12+1))})`);
+  $("bird1").setAttribute("opacity",b1>0&&b1<1?1:0);
+  $("bird2").setAttribute("opacity",b2>0&&b2<1?1:0);
+
+  // ---- counting stars (Q3)
+  const cnt=clamp(Math.floor((t-17.3)/.22)+1,0,10);
+  cst.forEach((s,i)=>{
+    const p=eb(P(t,17.3+i*.22,17.3+i*.22+.35));
+    const out=1-eo(P(t,19.5,19.8));
+    s.g.setAttribute("transform",T(s.x,s.y+Math.sin(t*4+i)*6,p*out*1.0,Math.sin(t*3+i)*8));
+  });
+  $("counter").textContent=cnt>0&&cnt<=10?AR[cnt-1]:"";
+  $("counter").setAttribute("opacity",t>=17.3&&t<19.6?1:0);
+
+  // ---- Claude
+  drawClaude(t,claudeX);
+
+  // ---- name pill
+  const pin=eb(P(t,9.9,10.5)), pout=1-eo(P(t,11.6,12.0));
+  $("pill").setAttribute("transform",T(540,560,pin*pout));
+  $("pill").setAttribute("opacity",pout);
+
+  // ---- bubble
+  let q=-1;for(let i=0;i<Q.length;i++){if(t>=Q[i].a&&t<Q[i].b)q=i}
+  if(q>=0){
+    const a=Q[q].a,b=Q[q].b;
+    const s=eb(P(t,a,a+.4))*(1-eo(P(t,b-.2,b)));
+    if($("btext").textContent!==Q[q].t)$("btext").textContent=Q[q].t;
+    $("bubble").setAttribute("transform",`translate(540,580) scale(${s}) translate(-540,-580)`);
+    $("bubble").setAttribute("opacity",s>0?1:0);
+  }else{$("bubble").setAttribute("opacity",0)}
+
+  // ---- question marks (final scene)
+  qm.forEach((m,i)=>{
+    const a=20.3+i*.35;
+    const p=eb(P(t,a,a+.4))*(1-eo(P(t,22.6,22.9)));
+    const x=[330,540,750][i], y=800+Math.sin(t*3+i*2)*14-i%2*50;
+    m.setAttribute("transform",T(x,y,p,Math.sin(t*2+i)*12));
+    m.setAttribute("opacity",p>0?1:0);
+  });
+
+  // ---- end card
+  const d=eo(P(t,22.7,23.4));
+  $("dim").setAttribute("opacity",d*.82);
+  const ec=eb(P(t,23.0,23.8));
+  $("epill").setAttribute("transform",T(540,640,ec));
+  $("e1").setAttribute("transform",T(540,880,eb(P(t,23.2,24.0))));
+  $("e2").setAttribute("transform",T(540,1020,eb(P(t,23.4,24.2))));
+  $("bigheart").setAttribute("transform",T(540,1300,eb(P(t,23.6,24.4))*(2.6+.25*Math.sin(t*6))));
+  $("endcard").setAttribute("opacity",d>0?1:0);
+}
+
+// Claude horizontal path
+function cx(t){
+  if(t<7.6)return -250;
+  if(t<9.6)return lerp(-250,540,eo(P(t,7.6,9.6)));
+  if(t<14.4)return 540;
+  if(t<16.8)return lerp(540,330,eo(P(t,14.4,16.4)));
+  if(t<17.6)return lerp(330,540,eo(P(t,16.8,17.6)));
+  return 540;
+}
+function drawClaude(t,x){
+  const walking=(t>=7.6&&t<9.6)||(t>=14.4&&t<16.4)||(t>=16.8&&t<17.6);
+  const entering=t>=7.6&&t<9.6;
+  let y=1262;
+  if(walking)y-=Math.abs(Math.sin(t*9))*34*(entering?(1-P(t,7.6,9.6)*.4):1);
+  else y+=Math.sin(t*3)*4;
+  const vis=t>=7.5?1:0;
+  const sq=1+(walking?0:Math.sin(t*3)*.012);
+  const dir=(t>=14.4&&t<16.4)?-1:1;
+  $("claude").setAttribute("transform",`translate(${x},${y}) scale(${sq},${2-sq})`);
+  $("claude").setAttribute("opacity",vis);
+
+  // heart
+  const dim=lerp(1,.45,eo(P(t,20.2,21.2)))*(t>22.7?0:1);
+  const beat=1+.14*Math.sin(t*(t>20?3:6))*(1);
+  const hs=t<9.6?0:eb(P(t,9.6,10.2));
+  $("heart").setAttribute("transform",T(0,-130,hs*beat*.95));
+  $("heart").setAttribute("opacity",t<22.7?dim:1);
+
+  // eyes: blink + look
+  const blink=(t%3.2)<.14?.1:1;
+  let lx=0,ly=0;
+  if(t>=12&&t<14.4){lx=6*Math.sin(t*2);ly=-10}
+  else if(t>=14.4&&t<17){lx=Math.min(10,18*(1-Math.abs(Math.sin(t))*0));ly=-8}
+  else if(t>=17&&t<19.7){lx=Math.sin(t*3)*8;ly=-12}
+  else if(t>=19.9){lx=0;ly=0}
+  $("eyes").setAttribute("transform",`translate(${lx},${-360+ly})`);
+  $("eyeL").setAttribute("transform",`translate(-40,0) scale(1,${blink})`);
+  $("eyeR").setAttribute("transform",`translate(40,0) scale(1,${blink})`);
+  // mouth
+  const sad=t>=20.2&&t<22.7;
+  $("mouth").setAttribute("d",sad?"M-22,-304 Q0,-322 22,-304":"M-22,-318 Q0,-296 22,-318");
+
+  // arms
+  let aL=Math.sin(t*3)*5, aR=-Math.sin(t*3)*5;
+  if(walking){aL=Math.sin(t*9)*28;aR=-Math.sin(t*9)*28}
+  if(t>=10.2&&t<11.8){aR=-120+Math.sin((t-10.2)*12)*18;}           // wave hello
+  if(t>=12&&t<14.4){aL=Math.sin(t*5)*8}
+  if(t>=20.2&&t<22.7){const p=eb(P(t,20.2,20.8));aL=100*p+Math.sin(t*5)*4;aR=-100*p-Math.sin(t*5)*4}
+  $("armL").setAttribute("transform",`translate(-92,-205) rotate(${aL})`);
+  $("armR").setAttribute("transform",`translate(92,-205) rotate(${aR})`);
+  // head tilt
+  let tilt=Math.sin(t*2)*2;
+  if(t>=20.2&&t<22.7)tilt=14*eb(P(t,20.2,20.9));
+  $("head").setAttribute("transform",`rotate(${tilt},0,-260)`);
+  // antenna glow
+  $("ant").setAttribute("r",14+3*Math.sin(t*6));
+}
+window.render=render;
+render(0);
+</script>
+</body>
+</html>
